@@ -49,6 +49,9 @@ pre{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:18px
 4. תריץ node scripts/cli.js doctor ותתקן שגיאות
 5. בסוף תסביר לי איך יוצרים את הסרטון הראשון</pre><button class="btn" id="copy">העתקת ההודעה</button>
 <ol start="3"><li>מאשרים את הפעולות ומחכים שיסיים.</li><li>בשיחה חדשה כותבים <code dir="ltr">/motion-clips</code> ומה רוצים ליצור.</li></ol>
+<h3 style="margin-top:32px">התקנה ב-MacBook</h3>
+<p>פותחים את Terminal (מקש Command ורווח, וכותבים Terminal), מדביקים את הפקודה ולוחצים Enter. צריך <a href="https://nodejs.org">Node.js</a> 18 ומעלה. אם FFmpeg חסר, צריך גם <a href="https://brew.sh">Homebrew</a>.</p>
+<pre id="mac" dir="ltr">curl -fsSL https://raw.githubusercontent.com/sg3r3seg/motion-clips/HEAD/install-mac.sh | bash</pre><button class="btn" id="copymac">העתקת הפקודה</button>
 <p>מעדיפים ידנית ב-Windows? <a href="https://github.com/sg3r3seg/motion-clips/archive/HEAD.zip">מורידים ZIP</a>, מחלצים ומפעילים את install.bat.</p></div></section>
 <footer class="w">Motion Clips, קוד פתוח ברישיון MIT. <a href="https://github.com/sg3r3seg/motion-clips">GitHub</a></footer>
 <script>
@@ -59,6 +62,7 @@ bs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===0);b.onclick=()=>go(i)});h.
 h.ontimeupdate=()=>{const b=bs[k],t=b.parentElement;hd.style.right=(t.offsetWidth-b.offsetLeft-b.offsetWidth+b.offsetWidth*(h.currentTime/h.duration||0))+'px'};
 document.addEventListener('play',e=>{if(!e.target.muted)document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&v!==h)v.pause()})},true);
 const c=document.getElementById('copy');c.onclick=async()=>{const m=document.getElementById('msg');try{await navigator.clipboard.writeText(m.textContent);c.textContent='הועתק'}catch(e){getSelection().selectAllChildren(m);c.textContent='סומן, עכשיו להעתיק'}};
+const cm=document.getElementById('copymac');cm.onclick=async()=>{const m=document.getElementById('mac');try{await navigator.clipboard.writeText(m.textContent);cm.textContent='הועתק'}catch(e){getSelection().selectAllChildren(m);cm.textContent='סומן, עכשיו להעתיק'}};
 const boxes=[...document.querySelectorAll('.vote input')],cnt=document.getElementById('count'),idea=document.getElementById('idea');
 const picks=()=>boxes.filter(b=>b.checked).map(b=>b.value);
 boxes.forEach(b=>b.onchange=()=>{const n=picks().length;cnt.textContent=n?'סימנתם '+n:'לא סימנתם עדיין'});
