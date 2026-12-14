@@ -29,6 +29,7 @@ button:hover{border-color:#7c5cff}}
 <div class="row" id="picmsg" role="status"></div>
 <div class="row" id="cmrow" hidden><input id="cm" maxlength="60" placeholder="כתבו כאן את התגובה" aria-label="תגובה"></div>
 <div class="row" id="memrow" hidden><input id="mems" type="number" inputmode="numeric" min="1" max="999999999" placeholder="כמה חברים יש? (לא חובה)" aria-label="כמה חברים יש"></div>
+<div class="row" id="subrow" hidden><input id="subs" type="number" inputmode="numeric" min="1" max="999999999" placeholder="כמה מנויים יש בערוץ? (לא חובה)" aria-label="כמה מנויים יש בערוץ"></div>
 <div class="row"><input id="name" value="BAGEL" maxlength="18" aria-label="שם"><select id="spd" aria-label="מהירות"><option value=".6">איטי</option><option value="1" selected>רגיל</option><option value="1.6">מהיר</option></select></div>
 <div class="row"><input id="desc" maxlength="120" placeholder="כתבו איך תהיה האנימציה: סגול, מהיר, מלמטה, קונפטי" aria-label="תיאור האנימציה"></div>
 <div class="row"><button id="apply">✨ החל תיאור</button></div><div id="got" style="font-size:13px;color:#a9acba"></div>
@@ -54,7 +55,7 @@ let p='yt',a='sub',start=performance.now(),ac;
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
 function chips(el,o,get,set,keys){el.innerHTML='';for(const k of keys||Object.keys(o)){const b=document.createElement('button');b.textContent=o[k].n||o[k][0];if(k===get())b.className='on';b.onclick=()=>{set(k);$('l1').value=$('l2').value='';ui();play()};el.appendChild(b)}}
 const base=()=>p==='jn'?{c:A[a][3],c2:'#ffffff'}:P[p];
-function ui(){if(!M[p].includes(a))a=M[p][0];if(!custom){$('col').value=base().c;$('col2').value=base().c2}chips($('plat'),P,()=>p,k=>p=k);chips($('act'),A,()=>a,k=>a=k,M[p]);$('cmrow').hidden=a!=='comment';$('memrow').hidden=a!=='member'&&p!=='jn';$('pl').value=p;$('first').replaceChildren(...M[p].map(v=>new Option(A[v][0],v)));$('first').value=a;$('lblRow').hidden=a==='like'||a==='comment'}
+function ui(){if(!M[p].includes(a))a=M[p][0];if(!custom){$('col').value=base().c;$('col2').value=base().c2}chips($('plat'),P,()=>p,k=>p=k);chips($('act'),A,()=>a,k=>a=k,M[p]);$('cmrow').hidden=a!=='comment';$('subrow').hidden=!(p==='yt'&&(a==='sub'||a==='end'));$('memrow').hidden=a!=='member'&&p!=='jn';$('pl').value=p;$('first').replaceChildren(...M[p].map(v=>new Option(A[v][0],v)));$('first').value=a;$('lblRow').hidden=a==='like'||a==='comment'}
 let rec,img;
 let out,noise;
 function env(t,d,v){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(out);return g}
@@ -120,6 +121,7 @@ function pill(Y,w,s,bg,fg,sc=1){if(sc<=0)return;x.save();x.translate(360,Y);x.sc
 function join(t,d,q,y){pill(y,480,d>0?lbl(2):lbl(1),d>0?'#fff':q.c,d>0?'#111':'#fff',back((t-.3)/.5))}
 const cursor=(X,Y)=>{x.save();x.translate(X,Y);x.beginPath();x.moveTo(0,0);x.lineTo(0,66);x.lineTo(17,51);x.lineTo(30,78);x.lineTo(44,71);x.lineTo(31,46);x.lineTo(54,44);x.closePath();x.fillStyle='#fff';x.fill();x.lineWidth=4;x.strokeStyle='#111';x.stroke();x.restore()};
 const jsub=(done,unit,none)=>{const v=Math.min(999999999,Math.max(0,Math.floor(+$('mems').value)||0));return v?(v-(done?0:1)).toLocaleString('en-US')+' '+unit:none};
+const subCount=(Y,t,done,at)=>{const v=Math.min(999999999,Math.max(0,Math.floor(+$('subs').value)||0));if(!v)return;const k=back((t-.2)/.45),pop=1+.22*Math.sin(cl((t-at)/.35)*Math.PI),fade=1-ease((t-2.65)/.3);if(!k)return;x.save();x.globalAlpha=fade;x.translate(360,Y);x.scale(k*pop,k*pop);rr(-210,-44,420,88,44,'#fff');txt((done?v:Math.round((v-1)*ease((t-.2)/.7))).toLocaleString('en-US')+' מנויים',0,2,42,done?'#e0152b':'#111');x.restore();if(done&&t<at+1){x.save();x.globalAlpha=cl(1-(t-at));x.direction='ltr';x.textAlign='center';x.textBaseline='middle';x.font='800 50px system-ui';x.fillStyle='#ffd257';x.fillText('+1',610,Y-55*ease(t-at));x.restore()}};
 const jtx=(s,X,Y,sz,f)=>{x.save();x.direction='ltr';x.textAlign='left';x.textBaseline='middle';x.fillStyle=f;x.font=`800 ${sz}px ${$('font').value}`;x.fillText(s,X,Y,440);x.restore()};
 const jav=(X,Y,r,n)=>{dot(X,Y,r,'#fff');if(img)face(X,Y,r*.93,'',1);else{dot(X,Y,r*.93,'#2b2d36');face(X,Y,r*.93,[...n][0]||'',r)}};
 const jcard=(t,draw)=>{const k=back(t/.45);if(!k)return;x.save();x.translate(360,270+(1-ease(t/.45))*260);x.scale(k,k);x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=30;rr(-290,-290,580,580,40,'#111');x.shadowBlur=0;x.beginPath();x.roundRect(-290,-290,580,580,40);x.clip();draw();x.restore()};
@@ -127,7 +129,7 @@ const jbtn=(t,d,q,Y)=>{const k=back((t-.45)/.45),done=d>0,pr=1-.15*Math.sin(cl((
  if(t>.55&&t<1.5){const m=ease((t-.55)/.3);cursor(600-180*m,Y+120-110*m)}
  if(d>0)for(let i=0;i<22;i++){const an=i*2.4,r=250*ease(d/.8),al=cl(1.4-d*1.3);x.save();x.globalAlpha=al;x.translate(360+Math.cos(an)*r*1.3,Y+Math.sin(an)*r*.55);x.rotate(an+d*8);rr(-9,-5,18,10,3,[q.c,'#ffd257','#fff'][i%3]);x.restore()}};
 const S={
-yt_sub(t,d,q,c2,n){const k=back(t/.4)*(1-ease((t-2.6)/.3)),liked=t>.7,subbed=t>1.2,rung=t>1.7,pr=w=>1-.18*Math.sin(cl((t-w+.1)/.2)*Math.PI);
+yt_sub(t,d,q,c2,n){subCount(215,t,t>1.2,1.2);const k=back(t/.4)*(1-ease((t-2.6)/.3)),liked=t>.7,subbed=t>1.2,rung=t>1.7,pr=w=>1-.18*Math.sin(cl((t-w+.1)/.2)*Math.PI);
  x.save();x.translate(360,360);x.scale(k,k);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=24;rr(-330,-70,660,140,22,'#fff');x.shadowBlur=0;
  dot(-255,0,52,'#2b2d36');if(img){dot(-255,0,52,'#fff');face(-255,0,49,'',1);x.strokeStyle='#d6d8de';x.lineWidth=3;x.beginPath();x.arc(-255,0,51,0,7);x.stroke()}else face(-255,0,49,[...n][0]||'',52);
  x.save();x.translate(270,6);x.scale(pr(.7),pr(.7));const f=liked?'#1466d8':'#8a8d96';rr(-38,-4,20,42,4,f);rr(-12,-8,50,46,11,f);x.strokeStyle=f;x.lineWidth=18;x.lineCap='round';x.beginPath();x.moveTo(0,-6);x.lineTo(14,-38);x.stroke();x.restore();
@@ -143,6 +145,7 @@ yt_end(t,d,q,c2,n){const W2=Math.min(c.width,1280)/2,grow=ease(t/.55),fade=1-eas
  for(const i of[-1,1]){const u=back((t-.6-(i>0?.1:0))/.4);if(!u)continue;x.save();x.translate(360+i*(w/2+92),350);x.scale(u,u);x.strokeRect(-w/2,-h/2,w,h);x.restore()}
  x.beginPath();x.arc(360,350,Math.max(0,72*back((t-.8)/.4)),0,7);x.stroke();x.setLineDash([]);face(360,350,58*cl(back((t-.8)/.4)),[...n][0]||'',60);
  for(const o of[.9,2]){const u=(t-o)/.55;if(u>0&&u<1){x.strokeStyle='#ff6ad5';x.lineCap='round';x.lineWidth=18*Math.sin(u*3.14);for(const i of[0,3.14]){x.beginPath();x.ellipse(360,350,W2*.85,140,.12,i+u*4-1,i+u*4);x.stroke()}}}
+ subCount(470,t,t>1.4,1.4);
  x.restore()},
 yt_like(t,d,q,c2){const thumb=(X,Y,z,f)=>{x.save();x.translate(X,Y);x.scale(z,z);rr(-95,-10,48,105,10,f);rr(-35,-20,130,115,28,f);x.strokeStyle=f;x.lineWidth=44;x.lineCap='round';x.beginPath();x.moveTo(-5,0);x.lineTo(30,-82);x.stroke();x.restore()};
  const m=ease((t-.5)/.5);if(d<0)for(let i=0;i<8;i++){const an=i*.785+t*5,r=280*(1-m);thumb(360+Math.cos(an)*r,330+Math.sin(an)*r,.35*back((t-i*.04)/.3),i%2?q.c:'#fff')}
@@ -324,7 +327,7 @@ $('apply').onclick=()=>{const got=[];const one=(list,fn)=>{for(const[w,v]of list
  one([['קונפטי','conf'],['לבבות','hearts'],['כוכבים','stars'],['זוהר|זוהרת|טבעות','glow'],['רעידה|רועד|רועדת','shake']],v=>$('fx').value=v);
  $('got').textContent=got.length?'הוחל: '+got.join(', '):'לא זיהיתי מילים. נסו: צבע, מהירות, גודל, כניסה או אפקט';play()};
 $('enter').onchange=$('fx').onchange=play;
-$('reset').onclick=()=>{$('enter').value=$('fx').value=$('desc').value='';$('got').textContent='';$('spd').value='1';custom=bgSet=false;$('bg').value='#14151a';$('size').value=1;$('posy').value=0;$('font').value='system-ui';$('l1').value=$('l2').value='';ui();play()};$('cm').oninput=$('mems').oninput=play;
+$('reset').onclick=()=>{$('enter').value=$('fx').value=$('desc').value='';$('got').textContent='';$('spd').value='1';custom=bgSet=false;$('bg').value='#14151a';$('size').value=1;$('posy').value=0;$('font').value='system-ui';$('l1').value=$('l2').value='';ui();play()};$('cm').oninput=$('mems').oninput=play;$('subs').oninput=()=>{try{localStorage.setItem('mc-subs',$('subs').value)}catch(_){}play()};try{$('subs').value=localStorage.getItem('mc-subs')||''}catch(_){}
 ui();requestAnimationFrame(draw);
 if(!window.frameElement)document.body.style.background='#0e0e10';
 if(window.frameElement){const fit=()=>frameElement.style.height=document.body.offsetHeight+30+'px';new ResizeObserver(fit).observe(document.body)}
