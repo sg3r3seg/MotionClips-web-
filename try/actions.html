@@ -43,9 +43,9 @@ button:hover{border-color:#7c5cff}}
 </div></div>
 <script>
 const P={yt:{n:'יוטיוב',c:'#ff2d3d',c2:'#ff8a3d'},tt:{n:'טיקטוק',c:'#fe2c55',c2:'#25f4ee'},ig:{n:'אינסטגרם',c:'#d6249f',c2:'#fa7e1e'},jn:{n:'הצטרפות',c:'#5865f2',c2:'#8ea1ff'}};
-const M={yt:['sub','like','share','comment','combo'],tt:['follow','like','share','comment','combo'],ig:['follow','like','share','comment','combo'],jn:['wach','wagr','dc','tg']};
+const M={yt:['sub','member','like','share','comment','combo'],tt:['follow','like','share','comment','combo'],ig:['follow','like','share','comment','combo'],jn:['wach','wagr','dc','tg']};
 const A={follow:['עוקב','עקבו','עוקבים ✓'],sub:['סאב','הירשמו','נרשמת ✓'],like:['לייק','לייק','אהבתי!'],share:['שיתוף','שתפו','שותף ✓'],comment:['תגובה','הגיבו','איזה סרטון! 🔥'],
-wach:['ערוץ וואטסאפ','הצטרפו לערוץ','הצטרפת ✓','#1faf54'],wagr:['קבוצת וואטסאפ','הצטרפו לקבוצה','אתם בפנים ✓','#128c7e'],dc:['שרת דיסקורד','כנסו לשרת','ברוכים הבאים!','#5865f2'],combo:['קומבו'],tg:['טלגרם','הצטרפו בטלגרם','הצטרפת ✓','#229ed9']};
+wach:['ערוץ וואטסאפ','הצטרפו לערוץ','הצטרפת ✓','#1faf54'],wagr:['קבוצת וואטסאפ','הצטרפו לקבוצה','אתם בפנים ✓','#128c7e'],dc:['שרת דיסקורד','כנסו לשרת','ברוכים הבאים!','#5865f2'],combo:['קומבו'],member:['מועדון חברים','הצטרפות למועדון','ברוכים הבאים!'],tg:['טלגרם','הצטרפו בטלגרם','הצטרפת ✓','#229ed9']};
 let p='yt',a='sub',start=performance.now(),ac;
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
 function chips(el,o,get,set,keys){el.innerHTML='';for(const k of keys||Object.keys(o)){const b=document.createElement('button');b.textContent=o[k].n||o[k][0];if(k===get())b.className='on';b.onclick=()=>{set(k);$('l1').value=$('l2').value='';ui();play()};el.appendChild(b)}}
@@ -59,6 +59,7 @@ function hiss(t,d,f,to,v=.2){if(!noise||noise.sampleRate!==ac.sampleRate){noise=
  const n=ac.createBufferSource(),fl=ac.createBiquadFilter();n.buffer=noise;fl.type='bandpass';fl.frequency.setValueAtTime(f,t);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+d);n.connect(fl).connect(env(t,d,v));n.start(t,0,d)}
 // effect sound per animation: h is the moment of the click
 const SFX={
+'yt:member':h=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,h+i*.08,.5,'triangle',.14));hiss(h+.4,.7,9000,4000,.18);[2093,2637].forEach((f,i)=>tone(f,h+.5+i*.12,.8,'sine',.07))},
 'yt:sub':h=>[1568,2093,3136].forEach((f,i)=>tone(f,h+i*.09,.6,'sine',.15)),
 'yt:like':h=>{tone(300,h,.12,'sine',.35,900);tone(1200,h+.12,.25,'triangle')},
 'yt:share':h=>{hiss(h,.6,400,6000,.5);tone(1400,h+.45,.2)},
@@ -77,6 +78,7 @@ const SFX={
 'jn:tg':h=>{hiss(h-.8,.8,300,4000,.35);tone(1976,h,.5,'sine',.2)}};
 // music per animation: [bpm, root Hz, lead notes (semitones), bass notes, lead wave, drum pattern]
 const MUS={
+'yt:member':[100,294,[0,4,7,11,12,11,7,4],[0,5,-3,7],'triangle','k-sh'],
 'yt:sub':[128,262,[0,4,7,12,7,4,9,7],[0,0,5,7],'square','kshk'],'yt:like':[110,294,[0,7,4,7,9,7,4,2],[0,-3,5,7],'triangle','khsh'],
 'yt:share':[140,220,[0,3,7,10,12,10,7,3],[0,0,-2,-4],'sawtooth','kkhs'],'yt:comment':[92,330,[7,4,0,4,9,5,0,5],[0,5],'sine','h-h-'],
 'tt:follow':[150,247,[0,0,12,0,10,0,7,5],[0,0,3,5],'square','kksk'],'tt:like':[118,349,[0,4,7,11,9,7,4,2],[0,-5,-3,-7],'sine','khsh'],
@@ -108,6 +110,19 @@ function ic(k,X,Y,s,f,rot=0){if(s<=0)return;x.save();x.translate(X,Y);x.rotate(r
 function pill(Y,w,s,bg,fg,sc=1){if(sc<=0)return;x.save();x.translate(360,Y);x.scale(sc,sc);rr(-w/2,-48,w,96,48,bg);txt(s,0,2,44,fg);x.restore()}
 function join(t,d,q,y){pill(y,480,d>0?lbl(2):lbl(1),d>0?'#fff':q.c,d>0?'#111':'#fff',back((t-.3)/.5))}
 const S={
+member(t,d,q,c2,n){const k=back(t/.6),gold='#ffd257',done=d>0;
+ for(let i=0;i<14;i++){x.save();x.translate(360,330);x.rotate(i*.449+t*.25);x.globalAlpha=.09*cl(t);x.fillStyle=gold;x.beginPath();x.moveTo(0,0);x.lineTo(520,-42);x.lineTo(520,42);x.fill();x.restore()}
+ x.save();x.translate(360,370);x.scale(k,k);
+ const g=x.createLinearGradient(-270,-180,270,220);g.addColorStop(0,'#3a2a5e');g.addColorStop(1,'#17121f');
+ rr(-270,-180,540,400,44,g);x.lineWidth=6;x.strokeStyle=gold;x.beginPath();x.roundRect(-270,-180,540,400,44);x.stroke();
+ txt('מועדון החברים',0,-55,50,gold);txt($('name').value,0,8,34,'#fff');
+ const press=1-.14*Math.sin(cl((t-.85)/.3)*Math.PI);x.save();x.translate(0,120);x.scale(press,press);rr(-210,-48,420,96,48,done?gold:q.c);txt(done?lbl(2):lbl(1),0,2,40,done?'#2a1c00':'#fff');x.restore();
+ x.restore();
+ const y=-200+ease((t-.2)/.6)*370+Math.sin(t*4)*7*cl(d);x.save();x.translate(360,y);x.scale(k,k);
+ dot(0,0,88,'#17121f');x.lineWidth=7;x.strokeStyle=gold;x.beginPath();x.arc(0,0,88,0,7);x.stroke();
+ x.fillStyle=gold;x.beginPath();[[-52,30],[-60,-30],[-28,-2],[0,-48],[28,-2],[60,-30],[52,30]].forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a,b));x.fill();rr(-52,37,104,14,6,gold);
+ [[-60,-34],[0,-52],[60,-34]].forEach(([a,b])=>dot(a,b,9,'#fff1bd'));x.restore();
+ if(done)for(let i=0;i<26;i++){const an=i*2.4,r=150+ease(d/1.2)*(100+i%5*45),z=(10+i%3*7)*Math.abs(Math.sin(d*6+i))*cl(1.8-d);x.save();x.translate(360+Math.cos(an)*r,330+Math.sin(an)*r);x.fillStyle=i%3?gold:'#fff';x.beginPath();for(let j=0;j<8;j++){const R=j%2?z*.3:z;x.lineTo(Math.cos(j*.785)*R,Math.sin(j*.785)*R)}x.fill();x.restore()}},
 follow(t,d,q,c2,n){const pop=back(t/.5);x.save();x.translate(360,290);x.scale(pop,pop);
  x.lineWidth=14;x.strokeStyle=d>0?q.c:c2;x.beginPath();x.arc(0,0,150,-1.57,-1.57+6.29*ease(t));x.stroke();
  dot(0,0,130,'#2b2d36');face(0,0,130,[...n][0]||'',130);
