@@ -14,10 +14,14 @@ input,select{background:#24262f;color:#eee;border:1px solid #3a3d49;border-radiu
 [hidden]{display:none!important}
 input[type=color]{flex:none;width:44px;height:34px;padding:2px}
 label{display:flex;gap:6px;align-items:center;font-size:14px}
+@media(min-width:760px){body{max-width:1100px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:20px;align-items:start}
+canvas{max-height:640px}.side>.row:first-child{margin-top:0}
+button:hover{border-color:#7c5cff}}
 </style></head><body>
 
 <div class="row" id="plat"></div><div class="row" id="act"></div>
-<canvas id="c" width="720" height="720"></canvas>
+<div class="cols"><div class="view"><canvas id="c" width="720" height="720"></canvas></div><div class="side">
 <div class="row"><select id="ratio" aria-label="גודל הסרטון"><option value="720x720">ריבוע</option><option value="720x1280">לאורך 9:16</option><option value="1280x720">לרוחב 16:9</option></select><select id="snd" aria-label="סאונד"><option value="1">עם סאונד</option><option value="">בלי סאונד</option></select><label><input type="checkbox" id="music" checked style="flex:none;width:20px;height:20px"> מוזיקה</label></div>
 <div class="row"><label>תמונת פרופיל <input type="file" id="pic" accept="image/*"></label></div>
 <div class="row" id="cmrow" hidden><input id="cm" maxlength="60" placeholder="כתבו כאן את התגובה" aria-label="תגובה"></div>
@@ -36,6 +40,7 @@ label{display:flex;gap:6px;align-items:center;font-size:14px}
 <label><input type="checkbox" id="green" style="flex:none;width:20px;height:20px"> מסך ירוק (בוואטסאפ: מסך כחול)</label>
 <div class="row"><button id="go">▶ נגן עם סאונד</button></div>
 <div class="row"><button id="dl" style="width:100%">⬇ הורדת הסרטון</button></div><div id="res"></div>
+</div></div>
 <script>
 const P={yt:{n:'יוטיוב',c:'#ff2d3d',c2:'#ff8a3d'},tt:{n:'טיקטוק',c:'#fe2c55',c2:'#25f4ee'},ig:{n:'אינסטגרם',c:'#d6249f',c2:'#fa7e1e'},jn:{n:'הצטרפות',c:'#5865f2',c2:'#8ea1ff'}};
 const M={yt:['sub','like','share','comment','combo'],tt:['follow','like','share','comment','combo'],ig:['follow','like','share','comment','combo'],jn:['wach','wagr','dc','tg']};
