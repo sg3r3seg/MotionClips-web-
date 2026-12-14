@@ -21,7 +21,7 @@ button:hover{border-color:#7c5cff}}
 </style></head><body>
 
 <div class="row" id="plat" hidden></div><div class="row" id="act" hidden></div>
-<div class="row"><select id="first" aria-label="בחירת אנימציה"></select></div>
+<div class="row"><select id="pl" aria-label="פלטפורמה"></select><select id="first" aria-label="בחירת אנימציה"></select></div>
 <div class="row"><select id="duo" aria-label="פעולה שנייה"><option value="">➕ פעולה שנייה ביחד (לא חובה)</option></select></div>
 <div class="cols"><div class="view"><canvas id="c" width="720" height="720"></canvas></div><div class="side">
 <div class="row"><select id="ratio" aria-label="גודל הסרטון"><option value="720x720">ריבוע</option><option value="720x1280">לאורך 9:16</option><option value="1280x720">לרוחב 16:9</option></select><select id="snd" aria-label="סאונד"><option value="1">עם סאונד</option><option value="">בלי סאונד</option></select><label><input type="checkbox" id="music" checked style="flex:none;width:20px;height:20px"> מוזיקה</label></div>
@@ -52,7 +52,7 @@ let p='yt',a='sub',start=performance.now(),ac;
 const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
 function chips(el,o,get,set,keys){el.innerHTML='';for(const k of keys||Object.keys(o)){const b=document.createElement('button');b.textContent=o[k].n||o[k][0];if(k===get())b.className='on';b.onclick=()=>{set(k);$('l1').value=$('l2').value='';ui();play()};el.appendChild(b)}}
 const base=()=>p==='jn'?{c:A[a][3],c2:'#ffffff'}:P[p];
-function ui(){if(!M[p].includes(a))a=M[p][0];if(!custom){$('col').value=base().c;$('col2').value=base().c2}chips($('plat'),P,()=>p,k=>p=k);chips($('act'),A,()=>a,k=>a=k,M[p]);$('cmrow').hidden=a!=='comment';$('first').value=p+':'+a;$('lblRow').hidden=a==='like'||a==='comment'}
+function ui(){if(!M[p].includes(a))a=M[p][0];if(!custom){$('col').value=base().c;$('col2').value=base().c2}chips($('plat'),P,()=>p,k=>p=k);chips($('act'),A,()=>a,k=>a=k,M[p]);$('cmrow').hidden=a!=='comment';$('pl').value=p;$('first').replaceChildren(...M[p].map(v=>new Option(A[v][0],v)));$('first').value=a;$('lblRow').hidden=a==='like'||a==='comment'}
 let rec,img;
 let out,noise;
 function env(t,d,v){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(out);return g}
@@ -199,8 +199,9 @@ $('dl').onclick=()=>{const b=$('dl');try{ac=ac||new AudioContext();const d=ac.cr
  rec=d;b.disabled=true;b.textContent='מקליט...';play();m.start();const n=a==='combo'?(M[p].length-1)*2:3;setTimeout(()=>m.stop(),n*1000/+$('spd').value+200)}catch(e){rec=null;b.disabled=false;$('res').textContent='הדפדפן הזה לא תומך בהקלטה'}};
 for(const pl in M)for(const v of M[pl])if(v!=='combo')$('duo').add(new Option('➕ '+P[pl].n+' · '+A[v][0],pl+':'+v));
 $('duo').onchange=()=>play();
-for(const pl in M){const gr=document.createElement('optgroup');gr.label=P[pl].n;for(const v of M[pl])gr.append(new Option(P[pl].n+' · '+A[v][0],pl+':'+v));$('first').append(gr)}
-$('first').onchange=()=>{[p,a]=$('first').value.split(':');$('l1').value=$('l2').value='';ui();play()};
+for(const pl in M)$('pl').add(new Option(P[pl].n,pl));
+const choose=()=>{$('l1').value=$('l2').value='';ui();play()};
+$('pl').onchange=()=>{p=$('pl').value;a=M[p][0];choose()};$('first').onchange=()=>{a=$('first').value;choose()};
 $('go').onclick=play;$('col').oninput=$('col2').oninput=()=>custom=true;$('bg').oninput=()=>bgSet=true;
 const has=(w)=>new RegExp('(^|[\\s,.])[והב]?'+w+'(?=$|[\\s,.!])').test($('desc').value);
 $('apply').onclick=()=>{const got=[];const one=(list,fn)=>{for(const[w,v]of list)if(w.split('|').some(has)){fn(v);got.push(w.split('|')[0]);return}};
