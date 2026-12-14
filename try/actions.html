@@ -24,7 +24,8 @@ button:hover{border-color:#7c5cff}}
 <div class="row"><select id="pl" aria-label="פלטפורמה"></select><select id="first" aria-label="בחירת אנימציה"></select></div>
 <div class="cols"><div class="view"><canvas id="c" width="720" height="720"></canvas></div><div class="side">
 <div class="row"><select id="ratio" aria-label="גודל הסרטון"><option value="720x720">ריבוע</option><option value="720x1280">לאורך 9:16</option><option value="1280x720">לרוחב 16:9</option></select><select id="snd" aria-label="סאונד"><option value="1">עם סאונד</option><option value="">בלי סאונד</option></select><label><input type="checkbox" id="music" checked style="flex:none;width:20px;height:20px"> מוזיקה</label></div>
-<div class="row"><label>תמונת פרופיל <input type="file" id="pic" accept="image/*"></label></div>
+<div class="row"><label id="picbtn" style="position:relative;flex:1;display:block;text-align:center;padding:14px;border-radius:12px;background:#6d4aff;color:#fff;font-weight:800;font-size:17px;overflow:hidden;cursor:pointer">📷 העלאת לוגו<input type="file" id="pic" accept="image/*" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:100px;cursor:pointer"></label></div>
+<div class="row"><button type="button" id="paste" style="flex:1">📋 הדבקת לוגו שהעתקתם</button><button type="button" id="nopic" hidden>✕ הסרה</button></div>
 <div class="row" id="picmsg" role="status"></div>
 <div class="row" id="cmrow" hidden><input id="cm" maxlength="60" placeholder="כתבו כאן את התגובה" aria-label="תגובה"></div>
 <div class="row" id="memrow" hidden><input id="mems" type="number" inputmode="numeric" min="1" max="999999999" placeholder="כמה חברי מועדון? (לא חובה)" aria-label="כמה חברי מועדון"></div>
@@ -292,8 +293,14 @@ function prepLogo(i){const W=i.naturalWidth||512,H=i.naturalHeight||512,k=Math.m
  if(!n)return null;const see=clear/(n+clear)>.02,w=x1-x0+1,h=y1-y0+1,b=document.createElement('canvas');b.width=b.height=512;const bx=b.getContext('2d');
  bx.fillStyle=see&&lum/n>200?'#15161c':'#fff';bx.fillRect(0,0,512,512);const fit=!see&&Math.max(w,h)/Math.min(w,h)<1.2?512/Math.min(w,h):512*1.05/Math.hypot(w,h);
  bx.drawImage(a,x0,y0,w,h,256-w*fit/2,256-h*fit/2,w*fit,h*fit);return b}
-$('pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const say=m=>$('picmsg').textContent=m,bad=()=>say('לא הצלחתי לפתוח את התמונה. נסו צילום מסך שלה, או קובץ PNG / JPG.'),r=new FileReader();say('טוען תמונה...');
- r.onerror=bad;r.onload=()=>{const i=new Image();i.onerror=bad;i.onload=()=>{const out=prepLogo(i);if(!out){say('התמונה ריקה (שקופה לגמרי). בחרו תמונה אחרת.');return}img=out;say('✓ הלוגו נטען');play()};i.src=r.result};r.readAsDataURL(f)};
+function loadLogo(f){if(!f)return;const say=m=>$('picmsg').textContent=m,bad=()=>say('לא הצלחתי לפתוח את התמונה. נסו צילום מסך שלה, או קובץ PNG / JPG.'),r=new FileReader();say('טוען תמונה...');
+ r.onerror=bad;r.onload=()=>{const i=new Image();i.onerror=bad;i.onload=()=>{const out=prepLogo(i);if(!out){say('התמונה ריקה (שקופה לגמרי). בחרו תמונה אחרת.');return}setLogo(out);say('✓ הלוגו נטען');play()};i.src=r.result};r.readAsDataURL(f)}
+function setLogo(v){img=v;$('nopic').hidden=!v;try{v?localStorage.setItem('mc-logo',v.toDataURL()):localStorage.removeItem('mc-logo')}catch(_){}}
+$('pic').onchange=$('pic').oninput=e=>{const f=e.target.files&&e.target.files[0];if(f){loadLogo(f);e.target.value=''}};
+$('paste').onclick=async()=>{try{for(const it of await navigator.clipboard.read()){const t=it.types.find(v=>v.startsWith('image/'));if(t)return loadLogo(await it.getType(t))}$('picmsg').textContent='אין תמונה בהעתקה. העתיקו תמונה ונסו שוב.'}catch(_){$('picmsg').textContent='לא ניתן להדביק כאן. נסו את כפתור ההעלאה.'}};
+addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(v=>v.type.startsWith('image/'));if(f)loadLogo(f)});
+$('nopic').onclick=()=>{setLogo(null);$('picmsg').textContent='';play()};
+try{const v=localStorage.getItem('mc-logo');if(v){const i=new Image();i.onload=()=>{const a=document.createElement('canvas');a.width=a.height=512;a.getContext('2d').drawImage(i,0,0,512,512);setLogo(a);$('picmsg').textContent='✓ הלוגו נטען';play()};i.src=v}}catch(_){}
 $('dl').onclick=()=>{const b=$('dl');try{ac=ac||new AudioContext();const d=ac.createMediaStreamDestination(),st=c.captureStream(30);st.addTrack(d.stream.getAudioTracks()[0]);
  const type=['video/mp4','video/webm'].find(v=>MediaRecorder.isTypeSupported(v)),m=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:6e6}),parts=[];
  m.ondataavailable=e=>parts.push(e.data);m.onstop=()=>{rec=null;b.disabled=false;b.textContent='⬇ הורדת הסרטון';const u=URL.createObjectURL(new Blob(parts,{type})),n='motion-clips.'+type.split('/')[1];
