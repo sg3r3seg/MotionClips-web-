@@ -25,6 +25,7 @@ button:hover{border-color:#7c5cff}}
 <div class="cols"><div class="view"><canvas id="c" width="720" height="720"></canvas></div><div class="side">
 <div class="row"><select id="ratio" aria-label="גודל הסרטון"><option value="720x720">ריבוע</option><option value="720x1280">לאורך 9:16</option><option value="1280x720">לרוחב 16:9</option></select><select id="snd" aria-label="סאונד"><option value="1">עם סאונד</option><option value="">בלי סאונד</option></select><label><input type="checkbox" id="music" checked style="flex:none;width:20px;height:20px"> מוזיקה</label></div>
 <div class="row"><label>תמונת פרופיל <input type="file" id="pic" accept="image/*"></label></div>
+<div class="row" id="picmsg" role="status"></div>
 <div class="row" id="cmrow" hidden><input id="cm" maxlength="60" placeholder="כתבו כאן את התגובה" aria-label="תגובה"></div>
 <div class="row" id="memrow" hidden><input id="mems" type="number" inputmode="numeric" min="1" max="999999999" placeholder="כמה חברי מועדון? (לא חובה)" aria-label="כמה חברי מועדון"></div>
 <div class="row"><input id="name" value="BAGEL" maxlength="18" aria-label="שם"><select id="spd" aria-label="מהירות"><option value=".6">איטי</option><option value="1" selected>רגיל</option><option value="1.6">מהיר</option></select></div>
@@ -285,7 +286,14 @@ function frame(now){let t=(now-start)/1000*+$('spd').value,g=green(),q={c:custom
  a=sel;x.setTransform(1,0,0,1,0,0)}
 function draw(now){frame(now);requestAnimationFrame(draw)}
 $('ratio').onchange=()=>{const[w,h]=$('ratio').value.split('x');c.width=+w;c.height=+h;play()};$('snd').onchange=$('music').onchange=play;
-$('pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;play()};i.src=URL.createObjectURL(f)};
+function prepLogo(i){const W=i.naturalWidth||512,H=i.naturalHeight||512,k=Math.min(1,512/Math.max(W,H)),a=document.createElement('canvas');a.width=Math.max(1,Math.round(W*k));a.height=Math.max(1,Math.round(H*k));
+ const ax=a.getContext('2d');ax.drawImage(i,0,0,a.width,a.height);const d=ax.getImageData(0,0,a.width,a.height).data;let x0=a.width,y0=a.height,x1=0,y1=0,lum=0,n=0,clear=0;
+ for(let Y=0;Y<a.height;Y++)for(let X=0;X<a.width;X++){const o=(Y*a.width+X)*4;if(d[o+3]<40){clear++;continue}if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;lum+=.3*d[o]+.59*d[o+1]+.11*d[o+2];n++}
+ if(!n)return null;const see=clear/(n+clear)>.02,w=x1-x0+1,h=y1-y0+1,b=document.createElement('canvas');b.width=b.height=512;const bx=b.getContext('2d');
+ bx.fillStyle=see&&lum/n>200?'#15161c':'#fff';bx.fillRect(0,0,512,512);const fit=!see&&Math.max(w,h)/Math.min(w,h)<1.2?512/Math.min(w,h):512*1.05/Math.hypot(w,h);
+ bx.drawImage(a,x0,y0,w,h,256-w*fit/2,256-h*fit/2,w*fit,h*fit);return b}
+$('pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const say=m=>$('picmsg').textContent=m,bad=()=>say('לא הצלחתי לפתוח את התמונה. נסו צילום מסך שלה, או קובץ PNG / JPG.'),r=new FileReader();say('טוען תמונה...');
+ r.onerror=bad;r.onload=()=>{const i=new Image();i.onerror=bad;i.onload=()=>{const out=prepLogo(i);if(!out){say('התמונה ריקה (שקופה לגמרי). בחרו תמונה אחרת.');return}img=out;say('✓ הלוגו נטען');play()};i.src=r.result};r.readAsDataURL(f)};
 $('dl').onclick=()=>{const b=$('dl');try{ac=ac||new AudioContext();const d=ac.createMediaStreamDestination(),st=c.captureStream(30);st.addTrack(d.stream.getAudioTracks()[0]);
  const type=['video/mp4','video/webm'].find(v=>MediaRecorder.isTypeSupported(v)),m=new MediaRecorder(st,{mimeType:type,videoBitsPerSecond:6e6}),parts=[];
  m.ondataavailable=e=>parts.push(e.data);m.onstop=()=>{rec=null;b.disabled=false;b.textContent='⬇ הורדת הסרטון';const u=URL.createObjectURL(new Blob(parts,{type})),n='motion-clips.'+type.split('/')[1];
