@@ -185,5 +185,6 @@ $('apply').onclick=()=>{const got=[];const one=(list,fn)=>{for(const[w,v]of list
 $('enter').onchange=$('fx').onchange=play;
 $('reset').onclick=()=>{$('enter').value=$('fx').value=$('desc').value='';$('got').textContent='';$('spd').value='1';custom=bgSet=false;$('bg').value='#14151a';$('size').value=1;$('posy').value=0;$('font').value='system-ui';$('l1').value=$('l2').value='';ui();play()};$('cm').oninput=play;
 ui();requestAnimationFrame(draw);
+if(!window.frameElement)document.body.style.background='#0e0e10';
 if(window.frameElement){const fit=()=>frameElement.style.height=document.body.offsetHeight+30+'px';new ResizeObserver(fit).observe(document.body)}
 </script></body></html>
