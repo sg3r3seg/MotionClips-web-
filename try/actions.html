@@ -22,7 +22,6 @@ button:hover{border-color:#7c5cff}}
 
 <div class="row" id="plat" hidden></div><div class="row" id="act" hidden></div>
 <div class="row"><select id="pl" aria-label="פלטפורמה"></select><select id="first" aria-label="בחירת אנימציה"></select></div>
-<div class="row"><select id="duo" aria-label="פעולה שנייה"><option value="">➕ פעולה שנייה ביחד (לא חובה)</option></select></div>
 <div class="cols"><div class="view"><canvas id="c" width="720" height="720"></canvas></div><div class="side">
 <div class="row"><select id="ratio" aria-label="גודל הסרטון"><option value="720x720">ריבוע</option><option value="720x1280">לאורך 9:16</option><option value="1280x720">לרוחב 16:9</option></select><select id="snd" aria-label="סאונד"><option value="1">עם סאונד</option><option value="">בלי סאונד</option></select><label><input type="checkbox" id="music" checked style="flex:none;width:20px;height:20px"> מוזיקה</label></div>
 <div class="row"><label>תמונת פרופיל <input type="file" id="pic" accept="image/*"></label></div>
@@ -95,7 +94,7 @@ function music(key,t,len,k){const[bpm,root,lead,bass,wave,dr]=MUS[key],st=60/bpm
   if(h==='k')tone(150,w,.14,'sine',.4,45);if(h==='s')hiss(w,.1,1800,0,.18);if(h==='h')hiss(w,.04,8000,0,.12)}}
 function score(key,t,len,k){if($('music').checked)music(key,t,len,k);SFX[key](t+k)}
 function play(){start=performance.now();try{ac=ac||new AudioContext();ac.resume();if(out)out.disconnect();out=ac.createGain();out.gain.value=$('snd').value?1:0;out.connect(ac.destination);if(rec)out.connect(rec);
- const k=1/+$('spd').value,now=ac.currentTime+.02;if(a==='combo')M[p].filter(v=>v!=='combo').forEach((v,j)=>score(p+':'+v,now+j*2*k,2*k,k));else{score(p+':'+a,now,3*k,k);const o=$('duo').value;if(o)SFX[o](now+1.35*k)}}catch(e){}}
+ const k=1/+$('spd').value,now=ac.currentTime+.02;if(a==='combo')M[p].filter(v=>v!=='combo').forEach((v,j)=>score(p+':'+v,now+j*2*k,2*k,k));else score(p+':'+a,now,3*k,k)}catch(e){}}
 function face(X,Y,r,l,z){if(img){x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,X-r,Y-r,2*r,2*r);x.restore()}else txt(l,X,Y+3,z)}
 const cl=v=>Math.max(0,Math.min(1,v)),back=v=>{v=cl(v)-1;return 1+v*v*(2.7*v+1.7)};
 function rr(X,Y,w,h,r,f){x.beginPath();x.roundRect(X,Y,w,h,r);x.fillStyle=f;x.fill()}
@@ -180,11 +179,7 @@ function frame(now){let t=(now-start)/1000*+$('spd').value,g=green(),q={c:custom
  if(en==='spin'||en==='zoom'){x.translate(360,360);if(en==='spin')x.rotate((1-u)*6.283);const z=en==='zoom'?1+(1-u)*3:Math.max(.01,u);x.scale(z,z);x.translate(-360,-360)}
  if(fx==='shake'&&after>0&&after<.6)x.translate(Math.sin(t*70)*18*(1-after/.6),Math.cos(t*55)*12*(1-after/.6));
  x.save();x.translate(360,360+ +$('posy').value);x.scale(+$('size').value,+$('size').value);x.translate(-360,-360);
- const one=(t2,q2)=>S[a](t2,t2-1,q2,g&&!custom&&p==='tt'?'#3a8bff':q2.c2,$('name').value),other=$('duo').value;
- if(!other||sel==='combo')one(t,q);else{const wide=W>H,sc=wide?.7:H>W?.72:.5,off=wide?320:H>W?300:180;
-  const place=(i,fn)=>{x.save();x.translate(360+(wide?i*off:0),360+(wide?0:i*off));x.scale(sc,sc);x.translate(-360,-340);fn();x.restore()};
-  place(-1,()=>one(t,q));const keep=[p,a,$('l1').value,$('l2').value];[p,a]=other.split(':');$('l1').value=$('l2').value='';
-  place(1,()=>{const b2=base();one(t,{c:custom?$('col').value:b2.c,c2:custom?$('col2').value:b2.c2})});[p,a]=keep;$('l1').value=keep[2];$('l2').value=keep[3]}x.restore();x.restore();
+ S[a](t,t-1,q,g&&!custom&&p==='tt'?'#3a8bff':q.c2,$('name').value);x.restore();x.restore();
  if(after>0){if(fx==='glow')for(let i=0;i<3;i++){const v=after-i*.18;if(v>0&&v<1){x.strokeStyle=i%2?q.c2:q.c;x.lineWidth=22*(1-v);x.beginPath();x.arc(360,330,60+v*420,0,7);x.stroke()}}
   if(fx==='conf'||fx==='hearts'||fx==='stars')for(let i=0;i<40;i++){const X=(i*173)%720,Y=-40-(i%8)*70+after*(420+(i%5)*60),col=[q.c,q.c2,'#ffc233','#fff'][i%4];
    if(fx==='hearts')ic('like',X,Y,16,col);else{x.save();x.translate(X,Y);x.rotate(after*5+i);x.fillStyle=col;if(fx==='conf')x.fillRect(-10,-5,20,10);else{x.beginPath();for(let j=0;j<10;j++){const r=j%2?8:19;x.lineTo(Math.cos(j*.628)*r,Math.sin(j*.628)*r)}x.fill()}x.restore()}}}
@@ -197,8 +192,6 @@ $('dl').onclick=()=>{const b=$('dl');try{ac=ac||new AudioContext();const d=ac.cr
  m.ondataavailable=e=>parts.push(e.data);m.onstop=()=>{rec=null;b.disabled=false;b.textContent='⬇ הורדת הסרטון';const u=URL.createObjectURL(new Blob(parts,{type})),n='motion-clips.'+type.split('/')[1];
   $('res').innerHTML=`<video src="${u}" controls playsinline style="width:100%"></video><a href="${u}" download="${n}" style="color:#a995ff">שמירת הקובץ</a>`;$('res').querySelector('a').click()};
  rec=d;b.disabled=true;b.textContent='מקליט...';play();m.start();const n=a==='combo'?(M[p].length-1)*2:3;setTimeout(()=>m.stop(),n*1000/+$('spd').value+200)}catch(e){rec=null;b.disabled=false;$('res').textContent='הדפדפן הזה לא תומך בהקלטה'}};
-for(const pl in M)for(const v of M[pl])if(v!=='combo')$('duo').add(new Option('➕ '+P[pl].n+' · '+A[v][0],pl+':'+v));
-$('duo').onchange=()=>play();
 for(const pl in M)$('pl').add(new Option(P[pl].n,pl));
 const choose=()=>{$('l1').value=$('l2').value='';ui();play()};
 $('pl').onchange=()=>{p=$('pl').value;a=M[p][0];choose()};$('first').onchange=()=>{a=$('first').value;choose()};
