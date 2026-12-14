@@ -33,9 +33,9 @@ textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid va
 details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}details p{color:var(--dim);margin-top:8px}.bot{margin-top:16px}#log{max-height:300px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}#log p{padding:8px 12px;border-radius:12px;max-width:85%;overflow-wrap:anywhere}#log .a{background:#2c2c34;align-self:flex-start}#log .q{background:var(--blue);color:#06122b;align-self:flex-end}#ask{display:flex;gap:8px;padding:10px}#ask input{flex:1;min-width:0;background:#0b0b0d;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;font:16px Heebo,sans-serif}#ask .btn{margin:0}
 </style></head><body>
 <div class="w"><div class="app"><b>Motion Clips</b><span>קובץ</span><span>עריכה</span><span>ציר זמן</span><span>ייצוא</span></div>
-<header><h1>כותבים מה רוצים. מקבלים סרטון.</h1><p>סקיל ל-Claude לעריכת וידאו ואנימציות, בעברית ובאנגלית.</p><div class="cta"><button class="nav-b" data-view="watch" aria-pressed="true">✨ ליצור אנימציה</button><button class="nav-b" data-view="install" aria-pressed="false">⬇ להתקנת הסקיל</button></div></header>
+<header><h1>כותבים מה רוצים. מקבלים סרטון.</h1><p>סקיל ל-Claude לעריכת וידאו ואנימציות, בעברית ובאנגלית.</p><div class="cta"><a href="#news" style="color:inherit;align-self:center;font-weight:700">🕒 מה חדש</a><button class="nav-b" data-view="watch" aria-pressed="true">✨ ליצור אנימציה</button><button class="nav-b" data-view="install" aria-pressed="false">⬇ להתקנת הסקיל</button></div></header>
 <main id="watch">
-<section id="try"><h2>נסו בעצמכם</h2><p style="margin-bottom:10px">סאב, מועדון חברים, לייק, עוקב, שיתוף, תגובה והצטרפות לקהילה. אפשר לערוך, לבחור מוזיקה ולהוריד סרטון.</p><div class="panel" style="margin-bottom:0"><iframe src="try/actions.html" title="אנימציות פעולה" style="width:100%;height:1100px;border:0;display:block" allow="autoplay" loading="lazy"></iframe></div></section>
+<section id="try"><h2>נסו בעצמכם</h2><p style="margin-bottom:10px">סאב, מועדון חברים, לייק, עוקב, שיתוף, תגובה, הצטרפות לקהילה, כדורגל וכדורסל. אפשר לערוך, לבחור מוזיקה ולהוריד סרטון.</p><div class="panel" style="margin-bottom:0"><iframe src="try/actions.html" title="אנימציות פעולה" style="width:100%;height:1100px;border:0;display:block" allow="autoplay" loading="lazy"></iframe></div></section>
 </main>
 <main id="install" hidden><div class="panel guide"><h2>התקנת הסקיל</h2><p>במחשב צריך Claude Code, <a href="https://nodejs.org">Node.js</a> 18 ומעלה ו-<a href="https://ffmpeg.org/download.html">FFmpeg</a>.</p>
 <p class="big" style="font-size:22px;color:var(--ink)">בחרו איפה אתם משתמשים ב-Claude</p>
@@ -82,6 +82,33 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:8px;p
 <pre id="mac" dir="ltr" style="overflow-wrap:anywhere">curl -fsSL https://raw.githubusercontent.com/sg3r3seg/motion-clips/HEAD/install-mac.sh | bash</pre><button class="btn" id="copymac">העתקת הפקודה</button>
 <p>בסוף פותחים שיחה חדשה ב-Claude Code, כותבים <code dir="ltr">/motion-clips</code> ומה רוצים ליצור.</p>
 </div></div></main>
+<section id="news"><h2>ציר זמן: מה חדש באתר</h2>
+<div id="tlf" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div><div id="tl" style="border-inline-start:3px solid #3a3b46;padding-inline-start:16px"></div>
+<script>(()=>{const K={all:['הכול','#8ea1ff'],add:['🆕 נכנסו','#2ecc71'],del:['🗑️ ירדו','#ff5a6a'],bug:['🐞 תקלות','#ffb020'],fix:['🔧 תיקונים','#4aa8ff']};
+// שורה חדשה: [תאריך, סוג, טקסט]. החדשות למעלה.
+const L=[
+['14.12','add','כדורגל: כמה כמה, פנדל, יד, כרטיס צהוב וכרטיס אדום'],
+['14.12','add','כדורסל: כמה כמה, שלשה, עונשין, צעדים ועבירה טכנית'],
+['14.12','add','מיוחדים: חגיגת יעד ו"עכשיו בלייב"'],
+['14.12','add','בחירת צבע לאנימציה, וצבע לכל קבוצה'],
+['14.12','add','מונה מנויים בסאב ובמסך הסיום'],
+['14.12','add','עיצוב חדש למועדון החברים ולאנימציות ההצטרפות'],
+['14.12','fix','כפתור גדול להעלאת לוגו, אפשרות הדבקה ושמירת הלוגו'],
+['14.12','bug','אנימציה נעצרה אחרי העלאת לוגו'],
+['14.12','fix','תוקנה העצירה אחרי העלאת לוגו'],
+['14.12','bug','לוגו לבן או שקוף לא נראה על רקע לבן'],
+['14.12','fix','לוגו לבן או שקוף מקבל רקע כהה'],
+['14.12','bug','הלוגו שהועלה לא הופיע בחלק מהאנימציות'],
+['14.12','fix','הלוגו מופיע עכשיו בכל אנימציה (חוץ מספורט)'],
+['14.12','add','עיצוב חדש לאנימציות טיקטוק, יוטיוב ואינסטגרם, ומסך סיום ליוטיוב'],
+['14.12','del','אנימציית הקומבו ביוטיוב ובאינסטגרם'],
+['14.12','del','האפשרות "שתי פעולות ביחד"'],
+['14.12','del','סרטוני הדוגמה והכלי הישן'],
+['14.12','add','מועדון חברים ביוטיוב'],
+['14.12','add','אנימציות פעולה: סאב, לייק, עוקב, שיתוף, תגובה והצטרפות לקהילה']];
+const box=document.getElementById('tl'),f=document.getElementById('tlf');
+const show=k=>{box.innerHTML=L.filter(r=>k==='all'||r[1]===k).map(([d,t,x])=>`<div style="margin:0 0 14px"><span style="background:${K[t][1]};color:#101014;border-radius:20px;padding:2px 10px;font-weight:800;font-size:13px">${K[t][0]}</span> <span style="opacity:.6;font-size:13px">${d}</span><div>${x}</div></div>`).join('');[...f.children].forEach(b=>b.style.background=b.dataset.k===k?K[k][1]:'transparent',0);[...f.children].forEach(b=>b.style.color=b.dataset.k===k?'#101014':'inherit')};
+for(const k in K){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=K[k][0];b.style.cssText=`border:2px solid ${K[k][1]};border-radius:20px;padding:6px 12px;font:inherit;cursor:pointer`;b.onclick=()=>show(k);f.append(b)}show('all')})();</script></section>
 <section id="faq"><h2>שאלות ותשובות</h2><details><summary>מה זה Motion Clips?</summary><p>סקיל ל-Claude שהופך בקשה במילים לסרטון אנימציה: פתיחים, טקסט, מעברים, רקעים ועוד.</p></details><details><summary>זה בחינם?</summary><p>הסקיל עצמו חינם ובקוד פתוח (MIT). את Claude Code, שמריץ אותו, ייתכן שתצטרכו בתשלום.</p></details><details><summary>זה מתחבר לפרימייר?</summary><p>לא ישירות, זה עובד דרך Claude. את הסרטון שיוצא אפשר לגרור לפרימייר, ל-CapCut או ל-DaVinci.</p></details><details><summary>איך מתקינים?</summary><p>לוחצים על &quot;להתקנת הסקיל&quot; בראש הדף, בוחרים Mac או Windows ועוקבים אחרי המדריך.</p></details><details><summary>על אילו מחשבים זה עובד?</summary><p>Windows ו-Mac, עם Claude Code, Node.js 18 ומעלה ו-FFmpeg. וגם בטלפון (Android ו-iPhone): שולחים ל-Claude את הלינק, לפי ההוראות בדף ההתקנה.</p></details><details><summary>צריך לדעת לערוך או After Effects?</summary><p>לא. כותבים מה רוצים, והאנימציה נבנית בקוד.</p></details><details><summary>זה עובד בעברית?</summary><p>כן, בעברית ובאנגלית, עם כיוון כתיבה מימין לשמאל.</p></details><details><summary>באילו קבצים מקבלים את הסרטון?</summary><p>MP4, GIF, WebM ורצף PNG, בגודל אנכי, אופקי או ריבוע.</p></details><details><summary>יש רקע שקוף?</summary><p>כן. לפרימייר הכי נוח לייצא רצף תמונות PNG עם רקע שקוף.</p></details><details><summary>אפשר לנסות בלי להתקין?</summary><p>כן, בפינת &quot;נסו בעצמכם&quot; כאן באתר. שם יוצרים אנימציות פעולה ומורידים אותן כסרטון.</p></details><details><summary>מי יצר את זה?</summary><p>שי, בן 19, בעזרת Claude.</p></details><div class="panel bot"><div class="tab">שאלו אותנו: תשובה אוטומטית מתוך מאגר השאלות</div><div id="log" aria-live="polite"><p class="a">היי! מה תרצו לדעת על הסקיל?</p></div><form id="ask"><input id="askq" maxlength="200" placeholder="כתבו שאלה" aria-label="שאלה"><button class="btn">שליחה</button></form></div></section>
 <section id="about"><h2>מאחורי הקלעים</h2><div class="story">
 <div class="card"><small>CLIP 01</small><h3>היוצר</h3><p>היי, אני שי, בן 19. יצרתי את Motion Clips ואת האתר הזה.</p></div>
