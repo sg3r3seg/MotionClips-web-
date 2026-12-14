@@ -103,7 +103,7 @@ function score(key,t,len,k){if($('music').checked)music(key,t,len,k);SFX[key](t+
 function play(){start=performance.now();try{ac=ac||new AudioContext();ac.resume();if(out)out.disconnect();out=ac.createGain();out.gain.value=$('snd').value?1:0;out.connect(ac.destination);if(rec)out.connect(rec);
  const k=1/+$('spd').value,now=ac.currentTime+.02;if(a==='combo')M[p].filter(v=>v!=='combo').forEach((v,j)=>score(p+':'+v,now+j*2*k,2*k,k));else score(p+':'+a,now,3*k,k)}catch(e){}}
 function face(X,Y,r,l,z){if(img){x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();const W=img.width,H=img.height,m=Math.min(W,H);if(Math.max(W,H)/m<1.2)x.drawImage(img,(W-m)/2,(H-m)/2,m,m,X-r,Y-r,2*r,2*r);else{x.fillStyle='#fff';x.fillRect(X-r,Y-r,2*r,2*r);const k=1.7*r/Math.hypot(W,H)*1.08;x.drawImage(img,X-W*k/2,Y-H*k/2,W*k,H*k)}x.restore()}else txt(l,X,Y+3,z)}
-const cl=v=>Math.max(0,Math.min(1,v)),back=v=>{v=cl(v)-1;return 1+v*v*(2.7*v+1.7)};
+const cl=v=>Math.max(0,Math.min(1,v)),back=v=>{v=cl(v)-1;return Math.max(0,1+v*v*(2.7*v+1.7))};
 function rr(X,Y,w,h,r,f){x.beginPath();x.roundRect(X,Y,w,h,r);x.fillStyle=f;x.fill()}
 function txt(s,X,Y,z,f='#fff'){x.fillStyle=f;x.font=`800 ${z}px ${$('font').value}`;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText(s,X,Y)}
 function icon(k,s,f){x.fillStyle=x.strokeStyle=f;x.lineWidth=s*.14;x.lineCap=x.lineJoin='round';x.beginPath();
